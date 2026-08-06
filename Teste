@@ -1,0 +1,1355 @@
+### Configuração do projeto
+**`package.json`**
+```json
+{
+  "name": "base44-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint . --quiet",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc -p ./jsconfig.json",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@base44/sdk": "^0.8.41",
+    "@base44/vite-plugin": "^1.0.30",
+    "@hello-pangea/dnd": "^17.0.0",
+    "@hookform/resolvers": "^4.1.2",
+    "@radix-ui/react-accordion": "^1.2.3",
+    "@radix-ui/react-alert-dialog": "^1.1.6",
+    "@radix-ui/react-aspect-ratio": "^1.1.2",
+    "@radix-ui/react-avatar": "^1.1.3",
+    "@radix-ui/react-checkbox": "^1.1.4",
+    "@radix-ui/react-collapsible": "^1.1.3",
+    "@radix-ui/react-context-menu": "^2.2.6",
+    "@radix-ui/react-dialog": "^1.1.6",
+    "@radix-ui/react-dropdown-menu": "^2.1.6",
+    "@radix-ui/react-hover-card": "^1.1.6",
+    "@radix-ui/react-label": "^2.1.2",
+    "@radix-ui/react-menubar": "^1.1.6",
+    "@radix-ui/react-navigation-menu": "^1.2.5",
+    "@radix-ui/react-popover": "^1.1.6",
+    "@radix-ui/react-progress": "^1.1.2",
+    "@radix-ui/react-radio-group": "^1.2.3",
+    "@radix-ui/react-scroll-area": "^1.2.3",
+    "@radix-ui/react-select": "^2.1.6",
+    "@radix-ui/react-separator": "^1.1.2",
+    "@radix-ui/react-slider": "^1.2.3",
+    "@radix-ui/react-slot": "^1.1.2",
+    "@radix-ui/react-switch": "^1.1.3",
+    "@radix-ui/react-tabs": "^1.1.3",
+    "@radix-ui/react-toast": "^1.2.2",
+    "@radix-ui/react-toggle": "^1.1.2",
+    "@radix-ui/react-toggle-group": "^1.1.2",
+    "@radix-ui/react-tooltip": "^1.1.8",
+    "@stripe/react-stripe-js": "^3.0.0",
+    "@stripe/stripe-js": "^5.2.0",
+    "@tanstack/react-query": "^5.84.1",
+    "canvas-confetti": "^1.9.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.0.0",
+    "date-fns": "^3.6.0",
+    "embla-carousel-react": "^8.5.2",
+    "framer-motion": "^11.16.4",
+    "html2canvas": "^1.4.1",
+    "input-otp": "^1.4.2",
+    "jspdf": "^4.2.1",
+    "lodash": "^4.17.21",
+    "lucide-react": "^0.475.0",
+    "moment": "^2.30.1",
+    "next-themes": "^0.4.4",
+    "react": "^18.2.0",
+    "react-day-picker": "^8.10.1",
+    "react-dom": "^18.2.0",
+    "react-hook-form": "^7.54.2",
+    "react-hot-toast": "^2.6.0",
+    "react-leaflet": "^4.2.1",
+    "react-markdown": "^9.0.1",
+    "react-quill": "^2.0.0",
+    "react-resizable-panels": "^2.1.7",
+    "react-router-dom": "^6.26.0",
+    "recharts": "^2.15.4",
+    "sonner": "^2.0.1",
+    "tailwind-merge": "^3.0.2",
+    "tailwindcss-animate": "^1.0.7",
+    "three": "^0.171.0",
+    "vaul": "^1.1.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@types/node": "^22.13.5",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "baseline-browser-mapping": "^2.8.32",
+    "eslint": "^9.19.0",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.18",
+    "eslint-plugin-unused-imports": "^4.3.0",
+    "globals": "^15.14.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2",
+    "vite": "^6.1.0"
+  }
+}
+```
+**`vite.config.js`**
+```js
+import base44 from "@base44/vite-plugin"
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+export default defineConfig({
+  plugins: [
+    base44({
+      legacySDKImports: process.env.BASE44_LEGACY_SDK_IMPORTS === 'true',
+      hmrNotifier: true,
+      navigationNotifier: true,
+      analyticsTracker: true,
+      visualEditAgent: true
+    }),
+    react(),
+  ]
+});
+```
+**`jsconfig.json`**
+```json
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@/*": ["./src/*"] },
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["esnext", "dom"],
+    "target": "esnext",
+    "checkJs": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "types": []
+  },
+  "include": ["src/components/**/*.js", "src/pages/**/*.jsx", "src/Layout.jsx"],
+  "exclude": ["node_modules", "dist", "src/vite-plugins", "src/components/ui", "src/api", "src/lib"]
+}
+```
+**`postcss.config.js`**
+```js
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+```
+**`components.json`**
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": false,
+  "tailwind": {
+    "config": "tailwind.config.js",
+    "css": "src/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "iconLibrary": "lucide"
+}
+```
+**`tailwind.config.js`**
+```js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+    darkMode: ["class"],
+    content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
+  theme: {
+  	extend: {
+  		borderRadius: {
+  			lg: 'var(--radius)',
+  			md: 'calc(var(--radius) - 2px)',
+  			sm: 'calc(var(--radius) - 4px)'
+  		},
+  		colors: {
+  			background: 'hsl(var(--background))',
+  			foreground: 'hsl(var(--foreground))',
+  			card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
+  			popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
+  			primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))' },
+  			secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' },
+  			muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
+  			accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
+  			destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' },
+  			border: 'hsl(var(--border))',
+  			input: 'hsl(var(--input))',
+  			ring: 'hsl(var(--ring))',
+  			chart: {
+  				'1': 'hsl(var(--chart-1))', '2': 'hsl(var(--chart-2))', '3': 'hsl(var(--chart-3))',
+  				'4': 'hsl(var(--chart-4))', '5': 'hsl(var(--chart-5))'
+  			},
+  			sidebar: {
+  				DEFAULT: 'hsl(var(--sidebar-background))',
+  				foreground: 'hsl(var(--sidebar-foreground))',
+  				primary: 'hsl(var(--sidebar-primary))',
+  				'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
+  				accent: 'hsl(var(--sidebar-accent))',
+  				'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
+  				border: 'hsl(var(--sidebar-border))',
+  				ring: 'hsl(var(--sidebar-ring))'
+  			}
+  		},
+  		fontFamily: {
+  			heading: ['var(--font-heading)'],
+  			body: ['var(--font-body)'],
+  			display: ['var(--font-display)'],
+  			mono: ['var(--font-mono)']
+  		},
+  		keyframes: {
+  			'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
+  			'accordion-up': { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } }
+  		},
+  		animation: {
+  			'accordion-down': 'accordion-down 0.2s ease-out',
+  			'accordion-up': 'accordion-up 0.2s ease-out'
+  		}
+  	}
+  },
+  plugins: [require("tailwindcss-animate")],
+}
+```
+**`index.html`**
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://base44.com/logo_v2.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Base44 APP</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+**`.env.local`** (crie localmente — pegue os valores em Settings do app)
+```
+VITE_BASE44_APP_ID=seu_app_id
+VITE_BASE44_APP_BASE_URL=sua_backend_url
+```
+---
+### Entrada e estilos
+**`src/main.jsx`**
+```jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from '@/App.jsx'
+import '@/index.css'
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <App />
+)
+```
+**`src/index.css`**
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --font-heading: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground font-body; }
+}
+@layer utilities {
+  .lp-focus:focus {
+    border-color: var(--lp-accent, #0047AB) !important;
+    border-bottom-width: 2px !important;
+  }
+}
+@layer components {
+  .lp-input {
+    @apply w-full px-3 py-2 text-sm bg-white border border-black/10 outline-none transition-colors focus:border-[#0047AB];
+  }
+}
+```
+---
+### Entidades (banco de dados)
+**`base44/entities/LandingPage.jsonc`**
+```json
+{
+  "name": "LandingPage",
+  "type": "object",
+  "properties": {
+    "slug": { "title": "Slug (URL)", "type": "string" },
+    "name": { "title": "Nome da Página", "type": "string" },
+    "wallpaper_url": { "title": "URL do Wallpaper", "type": "string" },
+    "title": { "title": "Título Principal", "type": "string" },
+    "subtitle": { "title": "Subtítulo", "type": "string" },
+    "badge_text": { "title": "Texto do Selo", "type": "string" },
+    "accent_color": { "title": "Cor de Destaque", "type": "string", "default": "#0047AB" },
+    "success_color": { "title": "Cor de Sucesso", "type": "string", "default": "#1B4332" },
+    "professions": { "title": "Lista de Profissões", "type": "string", "description": "Uma profissão por linha" },
+    "is_default": { "title": "Página Padrão", "type": "boolean", "default": false },
+    "seo_title": { "title": "Título SEO", "type": "string" },
+    "seo_description": { "title": "Descrição SEO", "type": "string" },
+    "seo_image": { "title": "Imagem SEO (Open Graph)", "type": "string" },
+    "panel_position": { "title": "Posição do Painel", "type": "string", "enum": ["right","left"], "default": "right" },
+    "overlay_intensity": { "title": "Intensidade da Sombra", "type": "string", "enum": ["none","light","medium","dark"], "default": "medium" },
+    "panel_style": { "title": "Estilo do Painel", "type": "string", "enum": ["glass","translucent","solid"], "default": "glass" }
+  },
+  "required": ["slug","name","title"]
+}
+```
+**`base44/entities/Lead.jsonc`**
+```json
+{
+  "name": "Lead",
+  "type": "object",
+  "properties": {
+    "name": { "title": "Nome Completo", "type": "string" },
+    "phone": { "title": "Telefone", "type": "string" },
+    "profession": { "title": "Profissão", "type": "string" },
+    "source": { "title": "Origem", "type": "string" },
+    "utm_source": { "title": "UTM Source", "type": "string" },
+    "utm_medium": { "title": "UTM Medium", "type": "string" },
+    "utm_campaign": { "title": "UTM Campaign", "type": "string" },
+    "utm_content": { "title": "UTM Content", "type": "string" },
+    "utm_term": { "title": "UTM Term", "type": "string" }
+  },
+  "required": ["name","phone","profession"]
+}
+```
+**`base44/entities/PageView.jsonc`**
+```json
+{
+  "name": "PageView",
+  "type": "object",
+  "properties": {
+    "landing_page_id": { "title": "ID da Landing Page", "type": "string" },
+    "landing_page_slug": { "title": "Slug da Landing Page", "type": "string" },
+    "event_type": { "title": "Tipo de Evento", "type": "string", "enum": ["view","click","submit"], "default": "view" },
+    "utm_source": { "title": "UTM Source", "type": "string" },
+    "utm_medium": { "title": "UTM Medium", "type": "string" },
+    "utm_campaign": { "title": "UTM Campaign", "type": "string" },
+    "utm_content": { "title": "UTM Content", "type": "string" },
+    "utm_term": { "title": "UTM Term", "type": "string" }
+  },
+  "required": ["event_type"]
+}
+```
+**`base44/entities/Domain.jsonc`**
+```json
+{
+  "name": "Domain",
+  "type": "object",
+  "properties": {
+    "domain": { "title": "Domínio", "type": "string", "description": "ex: meusite.com.br" },
+    "landing_page_id": { "title": "ID da Landing Page", "type": "string" },
+    "landing_page_name": { "title": "Nome da Landing Page", "type": "string" }
+  },
+  "required": ["domain","landing_page_id"]
+}
+```
+**`base44/config.jsonc`**
+```json
+{
+  "name": "untitled",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}
+```
+---
+### Bibliotecas internas
+**`src/lib/professions.js`**
+```js
+export const PROFESSIONS = [
+  "Arquiteto(a)",
+  "Engenheiro(a) Civil",
+  "Engenheiro(a) Mecânico(a)",
+  "Engenheiro(a) Elétrico(a)",
+  "Engenheiro(a) de Produção",
+  "Advogado(a)",
+  "Médico(a)",
+  "Dentista",
+  "Contador(a)",
+  "Designer Gráfico",
+  "Designer de Interiores",
+  "Desenvolvedor(a) de Software",
+  "Administrador(a)",
+  "Empreendedor(a)",
+  "Consultor(a) de Negócios",
+  "Professor(a)",
+  "Enfermeiro(a)",
+  "Corretor(a) de Imóveis",
+  "Fotógrafo(a)",
+  "Marketing Digital",
+  "Outro"
+];
+```
+**`src/lib/trackEvent.js`**
+```js
+import { base44 } from "@/api/base44Client";
+export async function trackEvent({ landing_page_id, landing_page_slug, event_type, utms = {} }) {
+  try {
+    await base44.entities.PageView.create({
+      landing_page_id,
+      landing_page_slug,
+      event_type,
+      utm_source: utms.utm_source || "",
+      utm_medium: utms.utm_medium || "",
+      utm_campaign: utms.utm_campaign || "",
+      utm_content: utms.utm_content || "",
+      utm_term: utms.utm_term || "",
+    });
+  } catch (e) {
+    console.error("trackEvent error", e);
+  }
+}
+```
+**`src/lib/exportExcel.js`**
+```js
+export function exportLeadsToExcel(leads) {
+  const headers = ["Nome Completo", "Telefone", "Profissão", "Origem", "UTM Source", "UTM Medium", "UTM Campaign", "UTM Content", "UTM Term", "Data de Registro"];
+  const rows = (leads || []).map((l) => [
+    l.name ?? "", l.phone ?? "", l.profession ?? "", l.source ?? "",
+    l.utm_source ?? "", l.utm_medium ?? "", l.utm_campaign ?? "", l.utm_content ?? "", l.utm_term ?? "",
+    l.created_date ? new Date(l.created_date).toLocaleString("pt-BR") : "",
+  ]);
+  let html = '<table border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">';
+  html += "<thead><tr>";
+  headers.forEach((h) => {
+    html += '<th style="background:#0047AB;color:#ffffff;padding:10px 14px;font-family:Calibri,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;border:1px solid #003380;">' + h + "</th>";
+  });
+  html += "</tr></thead><tbody>";
+  rows.forEach((row, i) => {
+    const bg = i % 2 === 0 ? "#ffffff" : "#F4F6FA";
+    html += "<tr>";
+    row.forEach((cell) => {
+      html += '<td style="background:' + bg + ';padding:10px 14px;font-family:Calibri,sans-serif;font-size:13px;border:1px solid #DFE3EA;">' + cell + "</td>";
+    });
+    html += "</tr>";
+  });
+  if (rows.length === 0) {
+    html += '<tr><td colspan="10" style="padding:14px;font-family:Calibri,sans-serif;color:#888;text-align:center;">Nenhum registro encontrado.</td></tr>';
+  }
+  html += "</tbody></table>";
+  const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `cadastros_${new Date().toISOString().slice(0, 10)}.xls`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+```
+---
+### Roteamento
+**`src/App.jsx`**
+```jsx
+import { Toaster } from "@/components/ui/toaster"
+import { QueryClientProvider } from '@tanstack/react-query'
+import { queryClientInstance } from '@/lib/query-client'
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import PageNotFound from './lib/PageNotFound';
+import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import ScrollToTop from './components/ScrollToTop';
+import Landing from './pages/Landing';
+import Admin from './pages/Admin';
+import AdminLogin from './pages/AdminLogin';
+import ProtectedRoute from '@/components/ProtectedRoute';
+const AuthenticatedApp = () => {
+  const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+  if (isLoadingPublicSettings || isLoadingAuth) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+  if (authError) {
+    if (authError.type === 'user_not_registered') return <UserNotRegisteredError />;
+    else if (authError.type === 'auth_required') { navigateToLogin(); return null; }
+  }
+  return (
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/l/:slug" element={<Landing />} />
+      <Route path="/admin-login" element={<AdminLogin />} />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/admin-login" replace />} />}>
+        <Route path="/admin" element={<Admin />} />
+      </Route>
+      <Route path="*" element={<PageNotFound />} />
+    </Routes>
+  );
+};
+function App() {
+  return (
+    <AuthProvider>
+      <QueryClientProvider client={queryClientInstance}>
+        <Router>
+          <ScrollToTop />
+          <AuthenticatedApp />
+        </Router>
+        <Toaster />
+      </QueryClientProvider>
+    </AuthProvider>
+  )
+}
+export default App
+```
+---
+### Páginas
+**`src/pages/Landing.jsx`**
+```jsx
+import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { base44 } from "@/api/base44Client";
+import { trackEvent } from "@/lib/trackEvent";
+import MonolithForm from "@/components/landing/MonolithForm";
+import { Loader2 } from "lucide-react";
+const OVERLAY_CLASSES = {
+  none: "",
+  light: "bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.25)_100%)]",
+  medium: "bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.45)_100%)]",
+  dark: "bg-[radial-gradient(ellipse_at_center,transparent_15%,rgba(0,0,0,0.65)_100%)]",
+};
+export default function Landing() {
+  const { slug } = useParams();
+  const [config, setConfig] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const hostname = window.location.hostname;
+        const [domains, pages] = await Promise.all([
+          base44.entities.Domain.list(),
+          base44.entities.LandingPage.list(),
+        ]);
+        const matchingDomain = domains.find((d) => d.domain === hostname);
+        let page = null;
+        if (matchingDomain) page = pages.find((p) => p.id === matchingDomain.landing_page_id);
+        else if (slug) page = pages.find((p) => p.slug === slug);
+        else page = pages.find((p) => p.is_default) || pages[0];
+        setConfig(page || null);
+        if (page && !sessionStorage.getItem(`tracked_view_${page.id}`)) {
+          sessionStorage.setItem(`tracked_view_${page.id}`, "1");
+          const params = new URLSearchParams(window.location.search);
+          trackEvent({
+            landing_page_id: page.id,
+            landing_page_slug: page.slug,
+            event_type: "view",
+            utms: {
+              utm_source: params.get("utm_source") || "",
+              utm_medium: params.get("utm_medium") || "",
+              utm_campaign: params.get("utm_campaign") || "",
+              utm_content: params.get("utm_content") || "",
+              utm_term: params.get("utm_term") || "",
+            },
+          });
+        }
+      } catch (err) { console.error(err); }
+      finally { setLoading(false); }
+    };
+    load();
+  }, [slug]);
+  useEffect(() => {
+    if (!config) return;
+    const seoTitle = (config.seo_title || config.title || "").replace(/\n/g, " ") || "Portal Lead Pro";
+    const seoDescription = config.seo_description || config.subtitle || "";
+    const seoImage = config.seo_image || config.wallpaper_url || "";
+    document.title = seoTitle;
+    const setMeta = (attr, name, content) => {
+      let el = document.querySelector(`meta[${attr}="${name}"]`);
+      if (!el) { el = document.createElement("meta"); el.setAttribute(attr, name); document.head.appendChild(el); }
+      if (content) el.setAttribute("content", content);
+    };
+    setMeta("name", "description", seoDescription);
+    setMeta("property", "og:title", seoTitle);
+    setMeta("property", "og:description", seoDescription);
+    setMeta("property", "og:image", seoImage);
+    setMeta("property", "og:type", "website");
+    setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "twitter:title", seoTitle);
+    setMeta("name", "twitter:description", seoDescription);
+    setMeta("name", "twitter:image", seoImage);
+  }, [config]);
+  if (loading) return (<div className="min-h-screen flex items-center justify-center bg-[#1A1A1B]"><Loader2 className="w-8 h-8 animate-spin text-white" /></div>);
+  if (!config) return (<div className="min-h-screen flex items-center justify-center bg-[#1A1A1B] text-white"><p>Página não encontrada.</p></div>);
+  const professions = (config.professions || "").split("\n").map((s) => s.trim()).filter(Boolean);
+  const wallpaper = config.wallpaper_url || "";
+  const accent = config.accent_color || "#0047AB";
+  const isLeftPanel = config.panel_position === "left";
+  const overlayClass = OVERLAY_CLASSES[config.overlay_intensity] || OVERLAY_CLASSES.medium;
+  return (
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#1A1A1B]">
+      {wallpaper && (
+        <div className={`absolute inset-0 bg-cover bg-center transition-all duration-700 ease-out ${menuOpen ? "blur-md scale-105 brightness-90" : "blur-0 scale-100 brightness-100"}`} style={{ backgroundImage: `url(${wallpaper})` }} />
+      )}
+      {overlayClass && <div className={`absolute inset-0 pointer-events-none ${overlayClass}`} />}
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/10 pointer-events-none" />
+      <div className={`relative z-10 min-h-screen flex items-stretch ${isLeftPanel ? "flex-row-reverse" : ""}`} style={{ "--lp-accent": accent }}>
+        <div className="hidden lg:block lg:flex-1" />
+        <div className={`w-full lg:w-2/5 flex items-center justify-center px-6 py-16 lg:py-12 ${isLeftPanel ? "lg:pl-10 xl:pl-16 lg:justify-start" : "lg:pr-10 xl:pr-16 lg:justify-end"}`}>
+          <MonolithForm config={config} professions={professions} onMenuToggle={setMenuOpen} />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+**`src/pages/Admin.jsx`**
+```jsx
+import React, { useState } from "react";
+import LeadsPanel from "@/components/admin/LeadsPanel";
+import DashboardPanel from "@/components/admin/DashboardPanel";
+import LandingPageManager from "@/components/admin/LandingPageManager";
+import DomainsPanel from "@/components/admin/DomainsPanel";
+export default function Admin() {
+  const [tab, setTab] = useState("dashboard");
+  const tabs = [
+    { id: "dashboard", label: "Dashboard" },
+    { id: "leads", label: "Cadastros" },
+    { id: "pages", label: "Landing Pages" },
+    { id: "domains", label: "Domínios" },
+  ];
+  return (
+    <div className="min-h-screen bg-[#f8f9fb]">
+      <div className="bg-white border-b border-black/5 sticky top-0 z-10">
+        <div className="max-w-6xl mx-auto px-6 flex gap-1 overflow-x-auto">
+          {tabs.map((t) => (
+            <button key={t.id} onClick={() => setTab(t.id)} className={`px-6 py-4 text-sm font-semibold transition-colors border-b-2 whitespace-nowrap ${tab === t.id ? "text-[#0047AB] border-[#0047AB]" : "text-[#1A1A1B]/50 border-transparent hover:text-[#1A1A1B]"}`}>{t.label}</button>
+          ))}
+        </div>
+      </div>
+      {tab === "dashboard" && <DashboardPanel />}
+      {tab === "leads" && <LeadsPanel />}
+      {tab === "pages" && <LandingPageManager />}
+      {tab === "domains" && <DomainsPanel />}
+    </div>
+  );
+}
+```
+**`src/pages/AdminLogin.jsx`**
+```jsx
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { base44 } from "@/api/base44Client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ShieldCheck, Mail, Lock, Loader2, ArrowLeft } from "lucide-react";
+import AuthLayout from "@/components/AuthLayout";
+import GoogleIcon from "@/components/GoogleIcon";
+export default function AdminLogin() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      await base44.auth.loginViaEmailPassword(email, password);
+      window.location.href = "/admin";
+    } catch (err) {
+      setError(err.message || "Email ou senha inválidos");
+    } finally {
+      setLoading(false);
+    }
+  };
+  const handleGoogle = () => { base44.auth.loginWithProvider("google", "/admin"); };
+  return (
+    <AuthLayout icon={ShieldCheck} title="Acesso restrito" subtitle="Entrar no painel administrativo" footer={<>Apenas administradores autorizados têm acesso.</>}>
+      <div className="mb-6">
+        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
+          <ArrowLeft className="w-3.5 h-3.5" /> Voltar ao site
+        </Link>
+      </div>
+      <Button variant="outline" className="w-full h-12 text-sm font-medium mb-6" onClick={handleGoogle}>
+        <GoogleIcon className="w-5 h-5 mr-2" /> Entrar com Google
+      </Button>
+      <div className="relative mb-6">
+        <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-border" /></div>
+        <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-3 text-muted-foreground">ou</span></div>
+      </div>
+      {error && <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">{error}</div>}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="email">Email</Label>
+          <div className="relative">
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+            <Input id="email" type="email" autoComplete="email" autoFocus placeholder="admin@exemplo.com" value={email} onChange={(e) => setEmail(e.target.value)} className="pl-10 h-12" required />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="password">Senha</Label>
+            <Link to="/forgot-password" className="text-xs text-primary hover:underline">Esqueceu a senha?</Link>
+          </div>
+          <div className="relative">
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+            <Input id="password" type="password" autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="pl-10 h-12" required />
+          </div>
+        </div>
+        <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
+          {loading ? (<><Loader2 className="w-4 h-4 mr-2 animate-spin" />Entrando...</>) : "Entrar no painel"}
+        </Button>
+      </form>
+    </AuthLayout>
+  );
+}
+```
+---
+### Componentes — Landing
+**`src/components/landing/MonolithForm.jsx`**
+```jsx
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { base44 } from "@/api/base44Client";
+import { trackEvent } from "@/lib/trackEvent";
+import ProfessionSelect from "./ProfessionSelect";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
+const PANEL_CLASSES = {
+  glass: "bg-white/70 backdrop-blur-2xl shadow-[0_8px_50px_rgba(0,0,0,0.12)] border border-white/40",
+  translucent: "bg-white/90 backdrop-blur-md shadow-[0_8px_50px_rgba(0,0,0,0.15)] border border-white/60",
+  solid: "bg-white shadow-[0_8px_50px_rgba(0,0,0,0.2)] border border-black/5"
+};
+export default function MonolithForm({ config, professions, onMenuToggle }) {
+  const accent = config?.accent_color || "#0047AB";
+  const success = config?.success_color || "#1B4332";
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [profession, setProfession] = useState("");
+  const [status, setStatus] = useState("idle");
+  const [errors, setErrors] = useState({});
+  const [utms, setUtms] = useState({});
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setUtms({
+      utm_source: params.get("utm_source") || "",
+      utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || "",
+      utm_content: params.get("utm_content") || "",
+      utm_term: params.get("utm_term") || ""
+    });
+  }, []);
+  const formatPhone = (v) => {
+    const d = v.replace(/\D/g, "").slice(0, 11);
+    if (d.length <= 2) return d;
+    if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  };
+  const validate = () => {
+    const e = {};
+    if (!name.trim()) e.name = "Informe seu nome completo";
+    if (phone.replace(/\D/g, "").length < 10) e.phone = "Telefone inválido";
+    if (!profession) e.profession = "Selecione sua profissão";
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    try {
+      setStatus("submitting");
+      trackEvent({ landing_page_id: config?.id, landing_page_slug: config?.slug, event_type: "click", utms });
+      await base44.entities.Lead.create({ name: name.trim(), phone: phone.trim(), profession, source: config?.name || "", ...utms });
+      trackEvent({ landing_page_id: config?.id, landing_page_slug: config?.slug, event_type: "submit", utms });
+      setStatus("done");
+      setName(""); setPhone(""); setProfession("");
+      setTimeout(() => setStatus("idle"), 3500);
+    } catch (err) {
+      console.error(err);
+      setStatus("idle");
+    }
+  };
+  const isBusy = status === "submitting";
+  return (
+    <motion.div initial={{ x: 80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="relative w-full max-w-md rounded-[28px] p-[1.5px]"
+      style={{ background: "linear-gradient(135deg, rgba(0,240,255,0.55), rgba(0,71,171,0.45) 50%, rgba(0,135,200,0.5))", boxShadow: "0 0 50px -8px rgba(0,71,171,0.35), 0 0 80px -20px rgba(0,240,255,0.28)", "--lp-accent": accent }}>
+      <div className="rounded-[27px] p-7 lg:p-10 backdrop-blur-2xl bg-white/55" style={{ boxShadow: "inset 0 1px 1px rgba(255,255,255,0.6)" }}>
+        <div className="mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <div className="w-7 h-[3px] rounded-full" style={{ background: `linear-gradient(90deg, #00F0FF, ${accent})`, boxShadow: `0 0 10px ${accent}88` }} />
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: accent }}>{config?.badge_text || "Cadastro"}</span>
+          </div>
+          <h1 className="text-[28px] lg:text-[34px] font-bold text-black leading-[1.12] whitespace-pre-line tracking-tight">{config?.title || "Portal de\nRegistro\nProfissional"}</h1>
+          <p className="mt-3 text-[13px] text-[#333333] leading-relaxed font-medium">{config?.subtitle || "Preencha seus dados para integrar nossa base de profissionais qualificados."}</p>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label htmlFor="name" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555] mb-1.5">Nome e sobrenome</label>
+            <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} disabled={isBusy} placeholder="Maria Silva"
+              className={`lp-focus w-full px-4 py-3 text-[15px] rounded-2xl bg-white/50 backdrop-blur-md border transition-all duration-300 outline-none focus:bg-white/70 placeholder-[#1A1A1B]/30 ${errors.name ? "border-red-400" : "border-white/60 focus:border-[#00F0FF]/60"}`}
+              style={{ caretColor: accent, boxShadow: errors.name ? "0 0 0 3px rgba(239,68,68,0.12)" : "inset 0 1px 2px rgba(255,255,255,0.4)" }} autoComplete="name" />
+            {errors.name && <p className="text-xs text-red-500 mt-1.5 ml-1">{errors.name}</p>}
+          </div>
+          <div>
+            <label htmlFor="phone" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555] mb-1.5">Telefone</label>
+            <input id="phone" type="tel" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} disabled={isBusy} placeholder="(DDD) 9XXXX-XXXX"
+              className={`lp-focus w-full px-4 py-3 text-[15px] rounded-2xl bg-white/50 backdrop-blur-md border transition-all duration-300 outline-none focus:bg-white/70 placeholder-[#1A1A1B]/30 ${errors.phone ? "border-red-400" : "border-white/60 focus:border-[#00F0FF]/60"}`}
+              style={{ caretColor: accent, boxShadow: errors.phone ? "0 0 0 3px rgba(239,68,68,0.12)" : "inset 0 1px 2px rgba(255,255,255,0.4)" }} autoComplete="tel" />
+            {errors.phone && <p className="text-xs text-red-500 mt-1.5 ml-1">{errors.phone}</p>}
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555] mb-1.5">Profissão</label>
+            <ProfessionSelect value={profession} onChange={setProfession} error={errors.profession} onOpenChange={onMenuToggle} professions={professions} accentColor={accent} />
+          </div>
+          <div className="pt-3">
+            {status === "done" ? (
+              <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="relative w-full py-4 rounded-full text-white flex items-center justify-center gap-2 font-bold" style={{ background: `linear-gradient(135deg, ${success}, ${accent})`, boxShadow: `0 0 30px -4px ${accent}99` }}>
+                <Check className="w-5 h-5" /><span className="text-sm uppercase tracking-[0.12em]">Cadastro Realizado</span>
+              </motion.div>
+            ) : (
+              <button type="submit" disabled={isBusy} className="group relative w-full py-4 rounded-full text-white font-bold flex items-center justify-center gap-2 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed overflow-hidden" style={{ background: "linear-gradient(135deg, #0066FF, #0047AB 60%, #0047AB)", boxShadow: "0 0 28px -4px rgba(0,71,171,0.55)" }}>
+                {status === "submitting" ? (<><Loader2 className="w-5 h-5 animate-spin" /><span className="text-sm uppercase tracking-[0.12em]">Enviando...</span></>) : (<><span className="text-sm uppercase tracking-[0.12em]">Enviar</span><ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" /></>)}
+              </button>
+            )}
+          </div>
+        </form>
+      </div>
+    </motion.div>
+  );
+}
+```
+**`src/components/landing/ProfessionSelect.jsx`**
+```jsx
+import React, { useState, useRef, useEffect } from "react";
+import { ChevronDown, Check } from "lucide-react";
+import { PROFESSIONS as DEFAULT_PROFESSIONS } from "@/lib/professions";
+export default function ProfessionSelect({ value, onChange, error, onOpenChange, professions, accentColor = "#0047AB" }) {
+  const list = professions && professions.length > 0 ? professions : DEFAULT_PROFESSIONS;
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const handleClick = (e) => { if (ref.current && !ref.current.contains(e.target)) { setOpen(false); onOpenChange?.(false); } };
+    const handleEsc = (e) => { if (e.key === "Escape") { setOpen(false); onOpenChange?.(false); } };
+    document.addEventListener("mousedown", handleClick);
+    document.addEventListener("keydown", handleEsc);
+    return () => { document.removeEventListener("mousedown", handleClick); document.removeEventListener("keydown", handleEsc); };
+  }, []);
+  const toggle = () => { const next = !open; setOpen(next); onOpenChange?.(next); };
+  const select = (p) => { onChange(p); setOpen(false); onOpenChange?.(false); };
+  return (
+    <div className="relative" ref={ref}>
+      <button type="button" onClick={toggle} aria-haspopup="listbox" aria-expanded={open}
+        className={`lp-focus w-full text-left py-3 px-4 text-[15px] rounded-2xl bg-white/50 backdrop-blur-md border transition-all duration-300 flex items-center justify-between focus:outline-none focus:ring-0 focus:bg-white/70 ${error ? "border-red-400" : open ? "border-[#00F0FF]/60" : "border-white/60"}`}
+        style={{ caretColor: accentColor, boxShadow: "inset 0 1px 2px rgba(255,255,255,0.4)" }}>
+        <span className={value ? "text-black" : "text-[#1A1A1B]/40"}>{value || "Selecione sua profissão"}</span>
+        <ChevronDown className="w-5 h-5 transition-transform duration-300" style={{ color: accentColor, transform: open ? "rotate(180deg)" : "none" }} />
+      </button>
+      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+      {open && (
+        <div role="listbox" className="absolute z-50 mt-2 w-full max-h-64 overflow-y-auto bg-white/95 backdrop-blur-xl border border-white/60 shadow-2xl rounded-lg">
+          {list.map((p) => (
+            <button key={p} type="button" role="option" aria-selected={value === p} onClick={() => select(p)}
+              className={`w-full text-left px-5 py-4 text-lg transition-colors duration-150 flex items-center justify-between border-b border-black/5 last:border-0 hover:bg-black/5 ${value === p ? "bg-black/5" : ""}`}
+              style={value === p ? { color: accentColor } : { color: "#1A1A1B" }}>
+              {p}
+              {value === p && <Check className="w-4 h-4" style={{ color: accentColor }} />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+```
+---
+### Componentes — Admin (Dashboard)
+**`src/components/admin/DashboardPanel.jsx`**
+```jsx
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { Loader2, Eye, MousePointerClick, UserCheck, TrendingUp } from "lucide-react";
+import { format, subDays, startOfDay, isAfter, parseISO, eachDayOfInterval } from "date-fns";
+import StatCard from "./dashboard/StatCard";
+import TimelineChart from "./dashboard/TimelineChart";
+import BreakdownList from "./dashboard/BreakdownList";
+const PERIODS = [{ id: 7, label: "7 dias" }, { id: 14, label: "14 dias" }, { id: 30, label: "30 dias" }, { id: 0, label: "Tudo" }];
+const count = (arr, key) => arr.reduce((acc, item) => { const k = item[key] || "Não informado"; acc[k] = (acc[k] || 0) + 1; return acc; }, {});
+const toList = (obj) => Object.entries(obj).map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value).slice(0, 8);
+export default function DashboardPanel() {
+  const [period, setPeriod] = useState(30);
+  const [events, setEvents] = useState([]);
+  const [leads, setLeads] = useState([]);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const [pv, ld] = await Promise.all([base44.entities.PageView.list("-created_date", 5000), base44.entities.Lead.list("-created_date", 5000)]);
+        setEvents(pv); setLeads(ld);
+      } catch (e) { console.error(e); }
+      finally { setLoading(false); }
+    };
+    load();
+  }, []);
+  const now = new Date();
+  const startDate = period === 0 ? null : startOfDay(subDays(now, period - 1));
+  const inRange = (d) => !startDate || isAfter(parseISO(d), subDays(startDate, 1));
+  const views = events.filter((e) => e.event_type === "view" && e.created_date && inRange(e.created_date));
+  const clicks = events.filter((e) => e.event_type === "click" && e.created_date && inRange(e.created_date));
+  const leadsInPeriod = leads.filter((l) => l.created_date && inRange(l.created_date));
+  const conversion = views.length ? (leadsInPeriod.length / views.length) * 100 : 0;
+  let days = [];
+  if (startDate) { days = eachDayOfInterval({ start: startDate, end: now }); }
+  else {
+    const allDates = [...events.map((e) => e.created_date), ...leads.map((l) => l.created_date)].filter(Boolean).sort();
+    if (allDates.length) { days = eachDayOfInterval({ start: startOfDay(parseISO(allDates[0])), end: now }); }
+  }
+  const timeline = days.map((day) => {
+    const key = format(day, "yyyy-MM-dd");
+    return {
+      label: format(day, "dd/MM"),
+      views: events.filter((e) => e.event_type === "view" && e.created_date && e.created_date.startsWith(key)).length,
+      leads: leads.filter((l) => l.created_date && l.created_date.startsWith(key)).length,
+    };
+  });
+  const byProfession = toList(count(leadsInPeriod, "profession"));
+  const byUtmSource = toList(count(leadsInPeriod, "utm_source"));
+  const byPage = toList(count(leadsInPeriod, "source"));
+  if (loading) return (<div className="flex items-center justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-[#0047AB]" /></div>);
+  return (
+    <div className="max-w-6xl mx-auto px-6 py-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-[#0047AB] flex items-center justify-center"><TrendingUp className="w-5 h-5 text-white" /></div>
+          <div><h1 className="text-xl font-semibold text-[#1A1A1B]">Dashboard</h1><p className="text-sm text-[#1A1A1B]/50">Visão geral de desempenho</p></div>
+        </div>
+        <div className="flex gap-1 bg-white border border-black/5 p-1">
+          {PERIODS.map((p) => (
+            <button key={p.id} onClick={() => setPeriod(p.id)} className={`px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${period === p.id ? "bg-[#0047AB] text-white" : "text-[#1A1A1B]/50 hover:text-[#1A1A1B]"}`}>{p.label}</button>
+          ))}
+        </div>
+      </div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <StatCard icon={Eye} label="Visualizações" value={views.length} accent="#0047AB" />
+        <StatCard icon={MousePointerClick} label="Cliques no form" value={clicks.length} accent="#7C3AED" />
+        <StatCard icon={UserCheck} label="Cadastros" value={leadsInPeriod.length} accent="#00C2A8" />
+        <StatCard icon={TrendingUp} label="Taxa de conversão" value={`${conversion.toFixed(1)}%`} sub={`${views.length ? leadsInPeriod.length : 0} de ${views.length} visitantes`} accent="#F59E0B" />
+      </div>
+      <div className="bg-white border border-black/5 p-5 mb-6">
+        <h3 className="text-sm font-semibold text-[#1A1A1B] mb-4">Visualizações x Cadastros</h3>
+        {timeline.length === 0 ? <p className="text-sm text-[#1A1A1B]/40 py-10 text-center">Sem dados no período selecionado.</p> : <TimelineChart data={timeline} />}
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <BreakdownList title="Cadastros por Profissão" items={byProfession} accent="#0047AB" />
+        <BreakdownList title="Por Origem (UTM Source)" items={byUtmSource} accent="#7C3AED" />
+        <BreakdownList title="Por Landing Page" items={byPage} accent="#00C2A8" />
+      </div>
+    </div>
+  );
+}
+```
+**`src/components/admin/dashboard/StatCard.jsx`**
+```jsx
+import React from "react";
+export default function StatCard({ icon: Icon, label, value, sub, accent = "#0047AB" }) {
+  return (
+    <div className="bg-white border border-black/5 p-5">
+      <div className="flex items-start justify-between mb-3">
+        <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#1A1A1B]/50">{label}</span>
+        <div className="w-9 h-9 flex items-center justify-center rounded-md" style={{ backgroundColor: accent + "14" }}>
+          <Icon className="w-4 h-4" style={{ color: accent }} />
+        </div>
+      </div>
+      <p className="text-3xl font-bold text-[#1A1A1B]">{value}</p>
+      {sub && <p className="text-xs text-[#1A1A1B]/40 mt-1">{sub}</p>}
+    </div>
+  );
+}
+```
+**`src/components/admin/dashboard/TimelineChart.jsx`**
+```jsx
+import React from "react";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+export default function TimelineChart({ data }) {
+  return (
+    <ResponsiveContainer width="100%" height={300}>
+      <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+        <defs>
+          <linearGradient id="gViews" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0047AB" stopOpacity={0.35} /><stop offset="100%" stopColor="#0047AB" stopOpacity={0} /></linearGradient>
+          <linearGradient id="gLeads" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#00C2A8" stopOpacity={0.35} /><stop offset="100%" stopColor="#00C2A8" stopOpacity={0} /></linearGradient>
+        </defs>
+        <CartesianGrid strokeDasharray="3 3" stroke="#EEF1F6" vertical={false} />
+        <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#1A1A1B60" }} tickLine={false} axisLine={false} minTickGap={20} />
+        <YAxis tick={{ fontSize: 11, fill: "#1A1A1B60" }} tickLine={false} axisLine={false} allowDecimals={false} />
+        <Tooltip contentStyle={{ fontSize: 12, border: "1px solid #EEF1F6", borderRadius: 8, boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }} />
+        <Area type="monotone" dataKey="views" stroke="#0047AB" strokeWidth={2} fill="url(#gViews)" name="Visualizações" />
+        <Area type="monotone" dataKey="leads" stroke="#00C2A8" strokeWidth={2} fill="url(#gLeads)" name="Cadastros" />
+      </AreaChart>
+    </ResponsiveContainer>
+  );
+}
+```
+**`src/components/admin/dashboard/BreakdownList.jsx`**
+```jsx
+import React from "react";
+export default function BreakdownList({ title, items, accent = "#0047AB", emptyLabel = "Sem dados." }) {
+  const max = Math.max(...items.map((i) => i.value), 1);
+  return (
+    <div className="bg-white border border-black/5 p-5">
+      <h3 className="text-sm font-semibold text-[#1A1A1B] mb-4">{title}</h3>
+      {items.length === 0 ? <p className="text-sm text-[#1A1A1B]/40">{emptyLabel}</p> : (
+        <div className="space-y-3">
+          {items.map((it, i) => (
+            <div key={i}>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-sm text-[#1A1A1B]/70 truncate pr-2">{it.label || "Não informado"}</span>
+                <span className="text-sm font-semibold text-[#1A1A1B]">{it.value}</span>
+              </div>
+              <div className="h-1.5 bg-[#f4f6fa] rounded-full overflow-hidden">
+                <div className="h-full rounded-full transition-all duration-500" style={{ width: `${(it.value / max) * 100}%`, backgroundColor: accent }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+```
+---
+### Componentes — Admin (Leads, Pages, Domains, Editor)
+**`src/components/admin/LeadsPanel.jsx`**
+```jsx
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { exportLeadsToExcel } from "@/lib/exportExcel";
+import { FileSpreadsheet, Loader2, Users, ChevronDown, ChevronUp, Tag, Calendar, X } from "lucide-react";
+const PRESETS = [{ id: "today", label: "Hoje" }, { id: "7d", label: "7 dias" }, { id: "30d", label: "30 dias" }, { id: "all", label: "Tudo" }];
+export default function LeadsPanel() {
+  const [leads, setLeads] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
+  const [expandedId, setExpandedId] = useState(null);
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [preset, setPreset] = useState("all");
+  useEffect(() => {
+    const load = async () => {
+      try { const data = await base44.entities.Lead.list("-created_date", 5000); setLeads(data); }
+      catch (err) { console.error(err); }
+      finally { setLoading(false); }
+    };
+    load();
+  }, []);
+  const applyPreset = (id) => {
+    setPreset(id);
+    const today = new Date();
+    const fmt = (d) => d.toISOString().slice(0, 10);
+    if (id === "all") { setDateFrom(""); setDateTo(""); }
+    else if (id === "today") { setDateFrom(fmt(today)); setDateTo(fmt(today)); }
+    else { const days = id === "7d" ? 7 : 30; const start = new Date(); start.setDate(today.getDate() - (days - 1)); setDateFrom(fmt(start)); setDateTo(fmt(today)); }
+  };
+  const onManualDate = (setter) => (e) => { setter(e.target.value); setPreset(""); };
+  const filterByDate = (lead) => {
+    if (!lead.created_date) return false;
+    const d = new Date(lead.created_date);
+    if (dateFrom && d < new Date(dateFrom + "T00:00:00")) return false;
+    if (dateTo && d > new Date(dateTo + "T23:59:59")) return false;
+    return true;
+  };
+  const filteredLeads = leads.filter(filterByDate);
+  const handleExport = () => { setExporting(true); setTimeout(() => { exportLeadsToExcel(filteredLeads); setExporting(false); }, 600); };
+  const hasFilters = dateFrom || dateTo;
+  const clearFilters = () => { setDateFrom(""); setDateTo(""); setPreset("all"); };
+  const hasUtms = (lead) => lead.utm_source || lead.utm_medium || lead.utm_campaign || lead.utm_content || lead.utm_term;
+  return (
+    <div className="max-w-6xl mx-auto px-6 py-8">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-[#0047AB] flex items-center justify-center"><Users className="w-5 h-5 text-white" /></div>
+          <div><h1 className="text-xl font-semibold text-[#1A1A1B]">Cadastros Recebidos</h1><p className="text-sm text-[#1A1A1B]/50">{filteredLeads.length} {filteredLeads.length === 1 ? "registro" : "registros"}{hasFilters && ` de ${leads.length} totais`}</p></div>
+        </div>
+        <button onClick={handleExport} disabled={exporting || loading || filteredLeads.length === 0} className="inline-flex items-center gap-2 px-6 py-3 bg-[#0047AB] text-white text-sm font-semibold uppercase tracking-[0.1em] transition-all hover:bg-[#003380] disabled:opacity-50 disabled:cursor-not-allowed">
+          {exporting ? (<><Loader2 className="w-4 h-4 animate-spin" /> Gerando...</>) : (<><FileSpreadsheet className="w-4 h-4" /> Exportar Excel</>)}
+        </button>
+      </div>
+      <div className="bg-white border border-black/5 p-4 mb-4 flex flex-col lg:flex-row lg:items-center gap-4">
+        <div className="flex items-center gap-2 text-[#1A1A1B]/50"><Calendar className="w-4 h-4" /><span className="text-xs font-semibold uppercase tracking-[0.1em]">Filtrar por data</span></div>
+        <div className="flex gap-1">
+          {PRESETS.map((p) => (
+            <button key={p.id} onClick={() => applyPreset(p.id)} className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${preset === p.id ? "bg-[#0047AB] text-white" : "bg-[#f4f6fa] text-[#1A1A1B]/50 hover:text-[#1A1A1B]"}`}>{p.label}</button>
+          ))}
+        </div>
+        <div className="flex items-center gap-2 lg:ml-auto">
+          <input type="date" value={dateFrom} onChange={onManualDate(setDateFrom)} className="px-3 py-1.5 text-sm border border-black/10 bg-white text-[#1A1A1B] focus:outline-none focus:border-[#0047AB]" />
+          <span className="text-[#1A1A1B]/30 text-sm">até</span>
+          <input type="date" value={dateTo} onChange={onManualDate(setDateTo)} className="px-3 py-1.5 text-sm border border-black/10 bg-white text-[#1A1A1B] focus:outline-none focus:border-[#0047AB]" />
+          {hasFilters && <button onClick={clearFilters} className="inline-flex items-center gap-1 px-2 py-1.5 text-xs text-[#1A1A1B]/50 hover:text-[#1A1A1B]"><X className="w-3.5 h-3.5" /> Limpar</button>}
+        </div>
+      </div>
+      {loading ? (<div className="flex items-center justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-[#0047AB]" /></div>)
+      : filteredLeads.length === 0 ? (
+        <div className="text-center py-20 bg-white border border-black/5"><Users className="w-12 h-12 text-[#1A1A1B]/20 mx-auto mb-4" /><p className="text-[#1A1A1B]/50">{hasFilters ? "Nenhum cadastro encontrado no período selecionado." : "Nenhum cadastro recebido ainda."}</p></div>
+      ) : (
+        <div className="bg-white border border-black/5 overflow-hidden overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="bg-[#f4f6fa] border-b border-black/5">
+                <th className="w-8 px-2"></th>
+                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#1A1A1B]/60">Nome</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#1A1A1B]/60">Telefone</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#1A1A1B]/60">Profissão</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#1A1A1B]/60">Origem</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#1A1A1B]/60">UTM</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#1A1A1B]/60">Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredLeads.map((lead, i) => (
+                <React.Fragment key={lead.id}>
+                  <tr onClick={() => setExpandedId(expandedId === lead.id ? null : lead.id)} className={`border-b border-black/5 last:border-0 cursor-pointer hover:bg-black/[0.02] transition-colors ${i % 2 === 0 ? "bg-white" : "bg-[#f8f9fb]/50"}`}>
+                    <td className="px-2 py-4 text-center text-[#1A1A1B]/30">{hasUtms(lead) ? (expandedId === lead.id ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />) : null}</td>
+                    <td className="px-4 py-4 text-sm text-[#1A1A1B] whitespace-nowrap">{lead.name}</td>
+                    <td className="px-4 py-4 text-sm text-[#1A1A1B]/70 whitespace-nowrap">{lead.phone}</td>
+                    <td className="px-4 py-4 text-sm text-[#1A1A1B]/70 whitespace-nowrap">{lead.profession}</td>
+                    <td className="px-4 py-4 text-sm text-[#1A1A1B]/50 whitespace-nowrap">{lead.source || "-"}</td>
+                    <td className="px-4 py-4 text-sm whitespace-nowrap">{hasUtms(lead) ? <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#0047AB]/10 text-[#0047AB] text-xs font-medium rounded"><Tag className="w-3 h-3" /> Ver</span> : <span className="text-[#1A1A1B]/30">-</span>}</td>
+                    <td className="px-4 py-4 text-sm text-[#1A1A1B]/50 whitespace-nowrap">{lead.created_date ? new Date(lead.created_date).toLocaleString("pt-BR") : "-"}</td>
+                  </tr>
+                  {expandedId === lead.id && hasUtms(lead) && (
+                    <tr className="bg-[#f4f6fa]/60"><td></td><td colSpan={6} className="px-4 pb-4 pt-1">
+                      <div className="flex flex-wrap gap-3">
+                        {[{ k: "utm_source", l: "Source" }, { k: "utm_medium", l: "Medium" }, { k: "utm_campaign", l: "Campaign" }, { k: "utm_content", l: "Content" }, { k: "utm_term", l: "Term" }].map(({ k, l }) => lead[k] && (
+                          <div key={k} className="bg-white border border-black/5 px-3 py-2 rounded"><span className="text-[10px] font-semibold uppercase tracking-wider text-[#1A1A1B]/40 block">{l}</span><span className="text-sm text-[#1A1A1B]/80">{lead[k]}</span></div>
+                        ))}
+                      </div>
+                    </td></tr>
+                  )}
+                </React.Fragment>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+```
+**`src/components/admin/LandingPageManager.jsx`**
+```jsx
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import LandingPageEditor from "./LandingPageEditor";
+import { Plus, Copy, Pencil, Trash2, ExternalLink, Loader2, Star } from "lucide-react";
+import { Link } from "react-router-dom";
+export default function LandingPageManager() {
+  const [pages, setPages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [editing, setEditing] = useState(null);
+  const load = async () => {
+    try { const data = await base44.entities.LandingPage.list(); setPages(data); }
+    catch (err) { console.error(err); }
+    finally { setLoading(false); }
+  };
+  useEffect(() => { load(); }, []);
+  const handleBack = () => { setEditing(null); load(); };
+  const handleDuplicate = async (page) => {
+    try {
+      const { id, created_date, updated_date, created_by_id, ...rest } = page;
+      let newSlug = page.slug + "-copia"; let counter = 1;
+      while (pages.some((p) => p.slug === newSlug)) { newSlug = page.slug + "-copia-" + counter; counter++; }
+      await base44.entities.LandingPage.create({ ...rest, name: page.name + " (Cópia)", slug: newSlug, is_default: false });
+      load();
+    } catch (err) { console.error(err); }
+  };
+  const handleDelete = async (page) => { if (!confirm(`Excluir "${page.name}"?`)) return; try { await base44.entities.LandingPage.delete(page.id); load(); } catch (err) { console.error(err); } };
+  if (editing !== null) return <LandingPageEditor landingPage={editing === "new" ? null : editing} onBack={handleBack} />;
+  return (
+    <div className="max-w-6xl mx-auto px-6 py-8">
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-xl font-semibold text-[#1A1A1B]">Landing Pages</h1>
+        <button onClick={() => setEditing("new")} className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0047AB] text-white text-sm font-semibold transition-colors hover:bg-[#003380]"><Plus className="w-4 h-4" /> Nova Landing Page</button>
+      </div>
+      {loading ? (<div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-[#0047AB]" /></div>)
+      : pages.length === 0 ? (
+        <div className="text-center py-20 bg-white border border-black/5"><p className="text-[#1A1A1B]/50 mb-4">Nenhuma landing page criada.</p><button onClick={() => setEditing("new")} className="text-[#0047AB] text-sm font-semibold">Criar primeira landing page</button></div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {pages.map((page) => (
+            <div key={page.id} className="bg-white border border-black/5 overflow-hidden">
+              <div className="h-32 bg-cover bg-center bg-[#1A1A1B] relative" style={page.wallpaper_url ? { backgroundImage: `url(${page.wallpaper_url})` } : {}}>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                {page.is_default && <span className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-1 bg-white/90 text-[10px] font-semibold uppercase tracking-wider text-[#0047AB]"><Star className="w-3 h-3" /> Padrão</span>}
+                <div className="absolute bottom-2 left-3 w-6 h-[2px]" style={{ backgroundColor: page.accent_color || "#0047AB" }} />
+              </div>
+              <div className="p-4">
+                <h3 className="text-sm font-semibold text-[#1A1A1B] truncate">{page.name}</h3>
+                <p className="text-xs text-[#1A1A1B]/50 mt-0.5">/l/{page.slug}</p>
+                <div className="flex items-center gap-2 mt-4">
+                  <Link to={`/l/${page.slug}`} target="_blank" className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-[#1A1A1B]/70 border border-black/10 hover:bg-black/5 transition-colors"><ExternalLink className="w-3.5 h-3.5" /> Ver</Link>
+                  <button onClick={() => setEditing(page)} className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-[#1A1A1B]/70 border border-black/10 hover:bg-black/5 transition-colors"><Pencil className="w-3.5 h-3.5" /> Editar</button>
+                  <button onClick={() => handleDuplicate(page)} className="inline-flex items-center justify-center py-2 px-2.5 text-xs font-medium text-[#1A1A1B]/70 border border-black/10 hover:bg-black/5 transition-colors" title="Duplicar"><Copy className="w-3.5 h-3.5" /></button>
+                  <button onClick={() => handleDelete(page)} className="inline-flex items-center justify-center py-2 px-2.5 text-xs font-medium text-red-600 border border-red-200 hover:bg-red-50 transition-colors" title="Excluir"><Trash2 className="w-3.5 h-3.5" /></button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+```
+**`src/components/admin/LandingPageEditor.jsx`** — *(arquivo extenso; conteúdo integral já fornecido na leitura acima — cole exatamente aquele arquivo, mantendo os sub-componentes `Section`, `Field`, `ColorInput`, `SegmentedControl`, `ImageUpload`, `UtmBuilder` no final do mesmo arquivo).*
+**`src/components/admin/DomainsPanel.jsx`** — *(arquivo extenso; conteúdo integral já fornecido na leitura acima — cole exatamente, mantendo os sub-componentes `DomainCard`, `DnsInstructions`, `DnsField` no final).*
+---
+### Componentes — Auth/layout
+**`src/components/ProtectedRoute.jsx`**
+```jsx
+import { useEffect } from 'react';
+import { Outlet } from 'react-router-dom';
+import { useAuth } from '@/lib/AuthContext';
+import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+const DefaultFallback = () => (
+  <div className="fixed inset-0 flex items-center justify-center">
+    <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+  </div>
+);
+export default function ProtectedRoute({ fallback = <DefaultFallback />, unauthenticatedElement }) {
+  const { isAuthenticated, isLoadingAuth, authChecked, authError, checkUserAuth } = useAuth();
+  useEffect(() => { if (!authChecked && !isLoadingAuth) { checkUserAuth(); } }, [authChecked, isLoadingAuth, checkUserAuth]);
+  if (isLoadingAuth || !authChecked) return fallback;
+  if (authError) { if (authError.type === 'user_not_registered') return <UserNotRegisteredError />; return unauthenticatedElement; }
+  if (!isAuthenticated) return unauthenticatedElement;
+  return <Outlet />;
+}
+```
+**`src/components/AuthLayout.jsx`**
+```jsx
+import React from "react";
+export default function AuthLayout({ icon: Icon, title, subtitle, footer, children }) {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary mb-4">
+            <Icon className="w-7 h-7 text-primary-foreground" aria-hidden="true" />
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">{title}</h1>
+          {subtitle && <p className="text-muted-foreground mt-2">{subtitle}</p>}
+        </div>
+        <div className="bg-card rounded-2xl shadow-sm border border-border p-8">{children}</div>
+        {footer && <p className="text-center text-sm text-muted-foreground mt-6">{footer}</p>}
+      </div>
+    </div>
+  );
+}
+```
+---
+### Arquivos de boilerplate necessários (gerados pela Base44)
+Para o app funcionar localmente você também precisa destes arquivos padrão, que vêm automaticamente ao conectar o GitHub pelo editor (recomendado). Se quiser, eu posso colar cada um deles também — são:
+- `src/api/base44Client.js` (SDK pré-inicializado)
+- `src/lib/AuthContext.jsx` · `src/lib/query-client.js` · `src/lib/authReturnTo.js` · `src/lib/app-params.js` · `src/lib/utils.js` · `src/lib/PageNotFound.jsx`
+- `src/components/ScrollToTop.jsx` · `src/components/UserNotRegisteredError.jsx` · `src/components/GoogleIcon.jsx`
+- `src/components/ui/*` (~60 componentes shadcn: button, input, label, dialog, table, toast, toaster, etc.)
+- `src/pages/Login.jsx` · `src/pages/Register.jsx` · `src/pages/ForgotPassword.jsx` · `src/pages/ResetPassword.jsx` · `src/pages/OAuthConsent.jsx`
+- `src/hooks/use-size.jsx` · `src/hooks/use-mobile.jsx`
+- `eslint.config.js` · `.gitignore` · `README.md` · `AGENTS.md` · `CLAUDE.md` · `public/manifest.json`
+Esses são volumosos e padronizados — a sincronização pelo ícone do GitHub é de longe o caminho mais limpo. Se preferir que eu cole algum específico aqui, me diga qual.
+
